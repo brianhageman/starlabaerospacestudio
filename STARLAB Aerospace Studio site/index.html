@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23000' stroke='%23fff' stroke-width='2'/%3E%3Cellipse cx='20' cy='20' rx='18' ry='7' fill='none' stroke='%23d71920' stroke-width='2' transform='rotate(-25 20 20)'/%3E%3Cpath d='M20 8l4 12-4 12-4-12z' fill='%23fff'/%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>STARLAB Aerospace Studio</title>
+<meta name="claude:search" content="An interactive aerospace engineering course, with a password-protected teacher answer key, where students write real Python to model rockets, orbits, reentry capsules, engine nozzles, drones and autopilots. Each mission has guided steps with automatic checks, a 3D test bench that runs the student's own code, mission-patch badges, and an exportable engineering portfolio. Resembles a flight-test program binder crossed with a coding notebook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* BRAND STARLAB black, white and red.
+   VOICE everyday learning, technical: a real flight-test program, made approachable
+   IDEA a mission binder: requirement IDs, verification matrix, embroidered mission patches, console readouts
+   PICTURE the live 3D test bench driven by the student's own Python; on home, the wall of mission patches
+   COLOUR black band, white ground, STARLAB red #d71920 working colour, black/white for secondary actions; night #000
+   TYPE Space Grotesk 600/700 display + Inter text, JetBrains Mono for code
+   LAYOUT home: navy band with title and patch case, then mission grid. Mission: lesson column left, workbench right; phone stacks lesson, then workbench */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f5,#000000);--panel:light-dark(#ffffff,#111111);--panel2:light-dark(#efefef,#1c1c1c);
+--ink:light-dark(#0a0a0a,#f5f5f5);--muted:light-dark(#555555,#a3a3a3);--line:light-dark(#dedede,#2a2a2a);
+--cobalt:light-dark(#d71920,#ff3b42);--cobaltInk:#ffffff;--signal:light-dark(#0a0a0a,#ffffff);--signalInk:light-dark(#ffffff,#0a0a0a);
+--ok:light-dark(#0a7d4b,#35d48d);--okBg:light-dark(#e3f6ec,#0d2b20);--bad:light-dark(#c0262d,#ff7b7b);--badBg:light-dark(#fdecec,#33141a);
+--navy:#000000;--code:#0d0d0d;--codeInk:#ececec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+a{color:var(--cobalt)}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--cobalt)}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--cobalt) 45%,transparent);outline-offset:2px}
+.btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:var(--cobaltInk)}
+.btn.signal{background:var(--signal);border-color:var(--signal);color:var(--signalInk)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:18px;height:18px}
+
+/* header band */
+.top{background:var(--navy);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk";color:#fff;text-decoration:none;background:none;border:0;padding:0}
+.brand svg{width:30px;height:30px}
+.top .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);color:#d4d4d4;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#f7c948;display:inline-block}
+.pill.ready i{background:#35d48d}.pill.err i{background:#ff6b6b}
+.top .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.top .btn:hover{border-color:#fff}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:#d4d4d4}
+.who input{width:170px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:8px 10px;font:16px Inter}
+
+/* home */
+.hero{background:var(--navy);color:#fff;border-bottom:4px solid #d71920;padding-block:clamp(24px,4vw,48px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;max-width:12ch}
+.hero p{color:#c9c9c9;font-size:17px;max-width:52ch;margin:16px 0 22px}
+.hero .stats{display:flex;gap:28px;flex-wrap:wrap;padding-bottom:28px}
+.stat b{display:block;font:700 34px "Space Grotesk";color:#fff;line-height:1}
+.stat span{font-size:13px;color:#a3a3a3}
+.patchwall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;padding-bottom:28px}
+.patchwall .pw{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#c9c9c9;font-size:12.5px;text-align:center;padding:0}
+.patchwall svg{width:100%;max-width:118px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform .2s}
+.patchwall .pw:hover svg{transform:translateY(-3px) rotate(-3deg)}
+.process{display:flex;gap:0;flex-wrap:wrap;margin-top:6px}
+.process span{font-size:13px;color:#f0f0f0;padding:6px 14px 6px 18px;background:rgba(255,255,255,.07);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%)}
+.process span:first-child{background:#d71920;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);padding-left:12px}
+.missions{padding-block:32px 48px}
+.missions h2{font-size:28px;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;color:var(--ink);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--cobalt);transform:translateY(-2px)}
+.card svg.patch{width:86px;height:86px}
+.card .meta{font-size:13px;color:var(--muted)}
+.card h3{font-size:19px;margin:4px 0 6px}
+.card p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+.bar{height:6px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cobalt);border-radius:9px}
+.card .state{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;color:var(--muted)}
+.card.done .bar i{background:var(--ok)}
+.ach{margin-top:36px}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;border:1px dashed var(--line);color:var(--muted);font-size:14px}
+.a b{display:block;color:var(--ink);font-size:14.5px}
+.a svg{width:40px;height:40px;flex:none}
+.a.on{border-style:solid;background:var(--panel)}
+.a:not(.on) svg{opacity:.3;filter:grayscale(1)}
+.teacher{margin-top:36px;padding:18px 20px;border-radius:12px;background:var(--panel2);font-size:14.5px;color:var(--muted)}
+.teacher b{color:var(--ink)}
+
+/* mission view */
+.mbar{background:var(--panel);border-bottom:1px solid var(--line);box-shadow:inset 0 3px 0 #d71920;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.mbar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.mbar h1{font-size:clamp(20px,2.2vw,26px)}
+.mbar .file{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+.tab{flex:none;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:7px;border:1px solid transparent;background:none;color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
+.tab:hover:not(:disabled){color:var(--ink);background:var(--panel2)}
+.tab.on{color:var(--cobalt);background:var(--panel2);border-color:var(--line)}
+.tab:disabled{opacity:.4;cursor:not-allowed}
+.tab .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:11px}
+.tab.passed .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.tab .ph{font-weight:500;font-size:12px;opacity:.8}
+body:has(#mission:not([hidden])) .pagefoot{display:none}
+.work{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0;min-height:calc(100svh - 140px)}
+.lesson{padding:24px clamp(16px,2vw,28px) 40px max(5vw,16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);background:var(--panel)}
+.lesson h2{font-size:28px;margin:6px 0 12px}
+.kicker{font-size:13px;color:var(--cobalt);font-weight:600}
+.lesson p,.lesson li{font-size:15.5px}
+.lesson ul,.lesson ol{padding-left:20px}
+.lesson pre{background:var(--code);color:var(--codeInk);padding:12px 14px;border-radius:8px;font-size:13.5px;overflow-x:auto}
+.lesson code{font-size:.9em;background:var(--panel2);padding:1px 5px;border-radius:4px}
+.lesson pre code{background:none;padding:0}
+.eq{font:500 17px "JetBrains Mono",monospace;background:var(--panel2);border-left:3px solid var(--cobalt);padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0;overflow-x:auto;white-space:nowrap}
+.eq-inline{font-family:"JetBrains Mono",monospace;font-size:.92em;white-space:nowrap}
+.reqs{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.reqs td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.reqs td:first-child{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--cobalt);white-space:nowrap;font-weight:600}
+.reqs td.st{white-space:nowrap;font-weight:600;font-size:13px}
+.story{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0;background:var(--bg)}
+.story b{display:block;font-family:"Space Grotesk";font-size:16px;margin-bottom:4px}
+.story p{margin:0;font-size:14.5px;color:var(--muted)}
+.ap{font-size:14px;color:var(--muted)}
+.ap b{color:var(--ink)}
+.hints{margin-top:18px;display:grid;gap:8px}
+.hint{background:color-mix(in srgb,#f7c948 16%,var(--panel));border:1px solid color-mix(in srgb,#f7c948 45%,var(--line));border-radius:8px;padding:10px 12px;font-size:14.5px}
+.hint b{font-size:12.5px;color:var(--muted);display:block}
+.bench{display:grid;grid-template-rows:minmax(300px,1fr) auto;background:#000;min-height:100%}
+.stage{position:relative;min-height:340px}
+.stage canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:14px;top:12px;display:grid;gap:2px;font:500 13px "JetBrains Mono",monospace;color:#e5e5e5;text-shadow:0 1px 2px #000;pointer-events:none}
+.hud b{color:#fff;font-weight:600}
+.stage .hint3d{position:absolute;right:12px;bottom:10px;font-size:12px;color:#8a8a8a;pointer-events:none}
+.chartbox{background:var(--panel);border-top:1px solid var(--line);padding:10px 14px 12px}
+.chartbox .ct{font-size:13.5px;font-weight:600;margin-bottom:4px}
+.chart{position:relative;height:190px}
+.chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;gap:4px;margin:14px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.ctrl label output{font-family:"JetBrains Mono",monospace;color:var(--cobalt);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--cobalt);height:28px}
+.tog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin:14px 0}
+.tog input{width:20px;height:20px;accent-color:var(--cobalt)}
+.readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.ro{background:var(--panel2);border-radius:8px;padding:8px 10px}
+.ro span{display:block;font-size:12.5px;color:var(--muted)}
+.ro b{font:600 18px "Space Grotesk";white-space:nowrap}
+.verdict{border-radius:10px;padding:12px 14px;font-size:14.5px;margin:12px 0}
+.verdict.ok{background:var(--okBg);color:var(--ok)}
+.verdict.no{background:var(--badBg);color:var(--bad)}
+.verdict b{display:block;font-size:15.5px}
+
+/* editor column */
+.ide{display:grid;grid-template-rows:auto minmax(260px,1fr) auto minmax(150px,auto);background:var(--code);color:var(--codeInk);min-height:100%}
+.idebar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #262626;flex-wrap:wrap}
+.idebar .fname{font:500 13px "JetBrains Mono";color:#a3a3a3;margin-right:auto}
+.idebar .btn{min-height:38px;padding:0 12px;font-size:14px;background:#1c1c1c;border-color:#333;color:#f0f0f0}
+.idebar .btn.primary{background:#ffffff;border-color:#ffffff;color:#0a0a0a}
+.idebar .btn.go{background:#d71920;border-color:#d71920;color:#fff}
+.editor{position:relative;min-height:260px}
+.editor .CodeMirror{position:absolute;inset:0;height:100%;font:14px/1.6 "JetBrains Mono",monospace;background:var(--code);color:var(--codeInk)}
+.editor textarea.fallback{position:absolute;inset:0;width:100%;height:100%;background:var(--code);color:var(--codeInk);border:0;padding:12px;font:14px/1.6 "JetBrains Mono",monospace;resize:none}
+.result{padding:12px 16px;border-top:1px solid #262626;font-size:14.5px}
+.result:empty{display:none}
+.result.ok{background:#0b2a1e;color:#7ef0b5}
+.result.no{background:#2e1018;color:#ffb4b4}
+.result.info{background:#161616;color:#dcdcdc}
+.result b{display:block;font-size:15px;margin-bottom:2px}
+.result code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px}
+.console{border-top:1px solid #262626;padding:10px 16px 16px;font:13.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;overflow:auto;max-height:340px;color:#d9d9d9}
+.console .lbl{font:600 12px Inter;color:#8a8a8a;display:block;margin-bottom:4px}
+.console .err{color:#ff9b9b}
+.written{margin:18px 0 4px;padding:14px;border:1px solid var(--line);border-left:3px solid var(--cobalt);border-radius:0 8px 8px 0;background:var(--bg)}
+.written label{display:block;font-weight:700;font-size:15px}
+.written .ap{margin:4px 0 8px}
+.written textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:10px 12px;font:15px/1.5 Inter;resize:vertical}
+.written .cnt{font-size:12.5px;color:var(--muted);text-align:right}
+.written.gate{border-left-color:#f7c948}
+.written.gate textarea{min-height:80px}
+.review textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px 12px;font:15px/1.5 Inter;resize:vertical}
+.review label{display:block;font-weight:600;margin:16px 0 6px;font-size:15px}
+.review .cnt{font-size:12.5px;color:var(--muted);text-align:right}
+.patchbig{display:grid;justify-items:center;align-content:start;padding:clamp(28px,4vw,48px) 30px;background:radial-gradient(circle at 50% 30%,#3a0a0d,#000 70%);min-height:100%}
+.patchbig>*{position:sticky;top:110px;text-align:center}
+.patchbig svg{width:min(240px,60%);height:auto;filter:drop-shadow(0 16px 30px rgba(0,0,0,.5))}
+.patchbig .cap{color:#c9c9c9;text-align:center;margin-top:14px;font-size:15px}
+.nextm{margin-top:22px;display:grid;gap:10px;justify-items:center}
+.nextm .up{font-size:13px;color:#a3a3a3}
+.nextm .btn.ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.nextm .btn.ghost:hover{border-color:#fff}
+.back{min-height:40px;padding:0 12px 0 8px}
+@media (max-width:600px){.back span{display:none}}
+.locked{filter:grayscale(1);opacity:.35}
+
+/* overlays */
+.nag[hidden]{display:none}
+.nag{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:35;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--navy);color:#fff;border:1px solid #333;border-top:3px solid #d71920;border-radius:12px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);width:min(640px,calc(100vw - 32px));font-size:14.5px}
+.nag span{flex:1 1 220px}
+.nag .btn{min-height:38px}
+.nag .btn:not(.primary){background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.modal .box.narrow{max-width:640px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.pgcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:6px}
+.pgcol h3{font-size:18px;margin-bottom:4px}
+@media (max-width:560px){.pgcol,.pgrid{grid-template-columns:minmax(0,1fr)}}
+.toasts{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:grid;gap:10px;z-index:50}
+.toast{display:flex;gap:12px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px 12px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:340px;animation:pop .35s ease-out}
+.toast svg{width:52px;height:52px;flex:none}
+.toast b{display:block;font-family:"Space Grotesk"}
+.toast{border-left:4px solid #d71920}
+.toast span{font-size:13.5px;color:#c9c9c9}
+@keyframes pop{from{transform:translateY(20px) scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}.card,.patchwall svg{transition:none}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:40;display:grid;place-items:center;padding:16px}
+.modal .box{background:var(--panel);color:var(--ink);border-radius:14px;max-width:880px;width:100%;max-height:calc(100svh - 32px);overflow:auto;padding:22px}
+.modal h2{font-size:24px;margin-bottom:10px}
+.modal pre{background:var(--code);color:var(--codeInk);padding:14px;border-radius:8px;overflow-x:auto;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tklink{font-weight:600;color:var(--cobalt)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tklock{min-height:calc(100svh - 160px);display:grid;place-items:center;padding-block:40px}
+.tkcard{max-width:460px;width:100%;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--cobalt);border-radius:12px;padding:26px}
+.tkcard svg{width:34px;height:34px;color:var(--cobalt)}
+.tkcard h1{font-size:30px;margin:8px 0 6px}
+.tkcard input{flex:1 1 180px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px;font:16px Inter}
+.tkcard #tkBack{margin-top:10px}
+.tkbar{background:var(--panel);border-bottom:1px solid var(--line);box-shadow:inset 0 3px 0 var(--cobalt);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tkbar .wrap{padding-block:12px}
+.tkbar h1{font-size:clamp(22px,2.4vw,28px)}
+.tkbody{padding-block:24px 60px}
+.tkgrid{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:36px;align-items:start}
+.tktoc{position:sticky;top:90px;font-size:14px}
+.tktoc ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:2px}
+.tktoc button{background:none;border:0;padding:6px 8px;border-radius:6px;text-align:left;color:var(--muted);font:14px Inter;width:100%}
+.tktoc button:hover{background:var(--panel2);color:var(--ink)}
+.tkdoc{max-width:860px;font-size:16px}
+.tkdoc h2{font-size:28px;margin:40px 0 10px;padding-top:16px;border-top:3px solid var(--cobalt)}
+.tkdoc .tkwrap>p:first-child{font-size:18px}
+.tkdoc h3{font-size:19px;margin:26px 0 8px}
+.tkdoc pre{background:var(--code);color:var(--codeInk);padding:12px 14px;border-radius:8px;font-size:13.5px;overflow-x:auto}
+.tkdoc code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--panel2);padding:1px 5px;border-radius:4px}
+.tkdoc pre code{background:none;padding:0;font-size:inherit}
+.tkdoc .formula{font:500 17px "JetBrains Mono",monospace;background:var(--panel2);border-left:3px solid var(--cobalt);padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0;overflow-x:auto}
+.tkdoc table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0 16px}
+.tkdoc th,.tkdoc td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+.tkdoc th{background:var(--panel2);font-weight:700}
+.tkdoc li{margin:4px 0}
+@media (max-width:900px){.tkgrid{grid-template-columns:minmax(0,1fr)}.tktoc{position:static;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}}
+body:has(#teacher:not([hidden])) .pagefoot{display:none}
+.pagefoot{padding-block:22px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+/* CodeMirror theme */
+.cm-s-star .CodeMirror-gutters{background:#080808;border-right:1px solid #262626}
+.cm-s-star .CodeMirror-linenumber{color:#5a5a5a}
+.cm-s-star .CodeMirror-cursor{border-left:2px solid #ffb35c}
+.cm-s-star .CodeMirror-selected,.cm-s-star.CodeMirror-focused .CodeMirror-selected{background:#3a1a1c}
+.cm-s-star .cm-keyword{color:#ff5a60}.cm-s-star .cm-def{color:#7fd4ff}.cm-s-star .cm-builtin{color:#7fd4ff}
+.cm-s-star .cm-string{color:#a8e88a}.cm-s-star .cm-number{color:#ffb35c}.cm-s-star .cm-comment{color:#6e7cb3;font-style:italic}
+.cm-s-star .cm-variable-2{color:#d0b3ff}.cm-s-star .cm-operator{color:#e6ebff}.cm-s-star .cm-property{color:#9fe3d8}
+.cm-s-star .CodeMirror-activeline-background{background:#161616}
+.cm-s-star .cm-error-line{background:rgba(255,80,80,.18)}
+
+@media (max-width:1000px){
+ .work{grid-template-columns:minmax(0,1fr)}
+ .lesson{border-right:0;border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+ .ide,.bench{min-height:auto}
+ .editor{min-height:380px}
+ .stage{min-height:360px}
+}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .patchwall{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .who input{width:130px}
+ .top .btn span{display:none}
+}
+@media (max-width:480px){.patchwall{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px}.patchwall .pw{font-size:11px}.card{grid-template-columns:64px minmax(0,1fr)}.card svg.patch{width:64px;height:64px}}
+/* BASICS */
+
+.CodeMirror {
+  /* Set height, width, borders, and global font properties here */
+  font-family: monospace;
+  height: 300px;
+  color: black;
+  direction: ltr;
+}
+
+/* PADDING */
+
+.CodeMirror-lines {
+  padding: 4px 0; /* Vertical padding around content */
+}
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+  padding: 0 4px; /* Horizontal padding of content */
+}
+
+.CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+  background-color: white; /* The little square between H and V scrollbars */
+}
+
+/* GUTTER */
+
+.CodeMirror-gutters {
+  border-right: 1px solid #ddd;
+  background-color: #f7f7f7;
+  white-space: nowrap;
+}
+.CodeMirror-linenumbers {}
+.CodeMirror-linenumber {
+  padding: 0 3px 0 5px;
+  min-width: 20px;
+  text-align: right;
+  color: #999;
+  white-space: nowrap;
+}
+
+.CodeMirror-guttermarker { color: black; }
+.CodeMirror-guttermarker-subtle { color: #999; }
+
+/* CURSOR */
+
+.CodeMirror-cursor {
+  border-left: 1px solid black;
+  border-right: none;
+  width: 0;
+}
+/* Shown when moving in bi-directional text */
+.CodeMirror div.CodeMirror-secondarycursor {
+  border-left: 1px solid silver;
+}
+.cm-fat-cursor .CodeMirror-cursor {
+  width: auto;
+  border: 0 !important;
+  background: #7e7;
+}
+.cm-fat-cursor div.CodeMirror-cursors {
+  z-index: 1;
+}
+.cm-fat-cursor .CodeMirror-line::selection,
+.cm-fat-cursor .CodeMirror-line > span::selection, 
+.cm-fat-cursor .CodeMirror-line > span > span::selection { background: transparent; }
+.cm-fat-cursor .CodeMirror-line::-moz-selection,
+.cm-fat-cursor .CodeMirror-line > span::-moz-selection,
+.cm-fat-cursor .CodeMirror-line > span > span::-moz-selection { background: transparent; }
+.cm-fat-cursor { caret-color: transparent; }
+@-moz-keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+@-webkit-keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+@keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+
+/* Can style cursor different in overwrite (non-insert) mode */
+.CodeMirror-overwrite .CodeMirror-cursor {}
+
+.cm-tab { display: inline-block; text-decoration: inherit; }
+
+.CodeMirror-rulers {
+  position: absolute;
+  left: 0; right: 0; top: -50px; bottom: 0;
+  overflow: hidden;
+}
+.CodeMirror-ruler {
+  border-left: 1px solid #ccc;
+  top: 0; bottom: 0;
+  position: absolute;
+}
+
+/* DEFAULT THEME */
+
+.cm-s-default .cm-header {color: blue;}
+.cm-s-default .cm-quote {color: #090;}
+.cm-negative {color: #d44;}
+.cm-positive {color: #292;}
+.cm-header, .cm-strong {font-weight: bold;}
+.cm-em {font-style: italic;}
+.cm-link {text-decoration: underline;}
+.cm-strikethrough {text-decoration: line-through;}
+
+.cm-s-default .cm-keyword {color: #708;}
+.cm-s-default .cm-atom {color: #219;}
+.cm-s-default .cm-number {color: #164;}
+.cm-s-default .cm-def {color: #00f;}
+.cm-s-default .cm-variable,
+.cm-s-default .cm-punctuation,
+.cm-s-default .cm-property,
+.cm-s-default .cm-operator {}
+.cm-s-default .cm-variable-2 {color: #05a;}
+.cm-s-default .cm-variable-3, .cm-s-default .cm-type {color: #085;}
+.cm-s-default .cm-comment {color: #a50;}
+.cm-s-default .cm-string {color: #a11;}
+.cm-s-default .cm-string-2 {color: #f50;}
+.cm-s-default .cm-meta {color: #555;}
+.cm-s-default .cm-qualifier {color: #555;}
+.cm-s-default .cm-builtin {color: #30a;}
+.cm-s-default .cm-bracket {color: #997;}
+.cm-s-default .cm-tag {color: #170;}
+.cm-s-default .cm-attribute {color: #00c;}
+.cm-s-default .cm-hr {color: #999;}
+.cm-s-default .cm-link {color: #00c;}
+
+.cm-s-default .cm-error {color: #f00;}
+.cm-invalidchar {color: #f00;}
+
+.CodeMirror-composing { border-bottom: 2px solid; }
+
+/* Default styles for common addons */
+
+div.CodeMirror span.CodeMirror-matchingbracket {color: #0b0;}
+div.CodeMirror span.CodeMirror-nonmatchingbracket {color: #a22;}
+.CodeMirror-matchingtag { background: rgba(255, 150, 0, .3); }
+.CodeMirror-activeline-background {background: #e8f2ff;}
+
+/* STOP */
+
+/* The rest of this file contains styles related to the mechanics of
+   the editor. You probably shouldn't touch them. */
+
+.CodeMirror {
+  position: relative;
+  overflow: hidden;
+  background: white;
+}
+
+.CodeMirror-scroll {
+  overflow: scroll !important; /* Things will break if this is overridden */
+  /* 50px is the magic margin used to hide the element's real scrollbars */
+  /* See overflow: hidden in .CodeMirror */
+  margin-bottom: -50px; margin-right: -50px;
+  padding-bottom: 50px;
+  height: 100%;
+  outline: none; /* Prevent dragging from highlighting the element */
+  position: relative;
+  z-index: 0;
+}
+.CodeMirror-sizer {
+  position: relative;
+  border-right: 50px solid transparent;
+}
+
+/* The fake, visible scrollbars. Used to force redraw during scrolling
+   before actual scrolling happens, thus preventing shaking and
+   flickering artifacts. */
+.CodeMirror-vscrollbar, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+  position: absolute;
+  z-index: 6;
+  display: none;
+  outline: none;
+}
+.CodeMirror-vscrollbar {
+  right: 0; top: 0;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+.CodeMirror-hscrollbar {
+  bottom: 0; left: 0;
+  overflow-y: hidden;
+  overflow-x: scroll;
+}
+.CodeMirror-scrollbar-filler {
+  right: 0; bottom: 0;
+}
+.CodeMirror-gutter-filler {
+  left: 0; bottom: 0;
+}
+
+.CodeMirror-gutters {
+  position: absolute; left: 0; top: 0;
+  min-height: 100%;
+  z-index: 3;
+}
+.CodeMirror-gutter {
+  white-space: normal;
+  height: 100%;
+  display: inline-block;
+  vertical-align: top;
+  margin-bottom: -50px;
+}
+.CodeMirror-gutter-wrapper {
+  position: absolute;
+  z-index: 4;
+  background: none !important;
+  border: none !important;
+}
+.CodeMirror-gutter-background {
+  position: absolute;
+  top: 0; bottom: 0;
+  z-index: 4;
+}
+.CodeMirror-gutter-elt {
+  position: absolute;
+  cursor: default;
+  z-index: 4;
+}
+.CodeMirror-gutter-wrapper ::selection { background-color: transparent }
+.CodeMirror-gutter-wrapper ::-moz-selection { background-color: transparent }
+
+.CodeMirror-lines {
+  cursor: text;
+  min-height: 1px; /* prevents collapsing before first draw */
+}
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+  /* Reset some styles that the rest of the page might have set */
+  -moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
+  border-width: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0;
+  white-space: pre;
+  word-wrap: normal;
+  line-height: inherit;
+  color: inherit;
+  z-index: 2;
+  position: relative;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-variant-ligatures: contextual;
+  font-variant-ligatures: contextual;
+}
+.CodeMirror-wrap pre.CodeMirror-line,
+.CodeMirror-wrap pre.CodeMirror-line-like {
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  word-break: normal;
+}
+
+.CodeMirror-linebackground {
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+  z-index: 0;
+}
+
+.CodeMirror-linewidget {
+  position: relative;
+  z-index: 2;
+  padding: 0.1px; /* Force widget margins to stay inside of the container */
+}
+
+.CodeMirror-widget {}
+
+.CodeMirror-rtl pre { direction: rtl; }
+
+.CodeMirror-code {
+  outline: none;
+}
+
+/* Force content-box sizing for the elements where we expect it */
+.CodeMirror-scroll,
+.CodeMirror-sizer,
+.CodeMirror-gutter,
+.CodeMirror-gutters,
+.CodeMirror-linenumber {
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+}
+
+.CodeMirror-measure {
+  position: absolute;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.CodeMirror-cursor {
+  position: absolute;
+  pointer-events: none;
+}
+.CodeMirror-measure pre { position: static; }
+
+div.CodeMirror-cursors {
+  visibility: hidden;
+  position: relative;
+  z-index: 3;
+}
+div.CodeMirror-dragcursors {
+  visibility: visible;
+}
+
+.CodeMirror-focused div.CodeMirror-cursors {
+  visibility: visible;
+}
+
+.CodeMirror-selected { background: #d9d9d9; }
+.CodeMirror-focused .CodeMirror-selected { background: #d7d4f0; }
+.CodeMirror-crosshair { cursor: crosshair; }
+.CodeMirror-line::selection, .CodeMirror-line > span::selection, .CodeMirror-line > span > span::selection { background: #d7d4f0; }
+.CodeMirror-line::-moz-selection, .CodeMirror-line > span::-moz-selection, .CodeMirror-line > span > span::-moz-selection { background: #d7d4f0; }
+
+.cm-searching {
+  background-color: #ffa;
+  background-color: rgba(255, 255, 0, .4);
+}
+
+/* Used to force a border model for a node */
+.cm-force-border { padding-right: .1px; }
+
+@media print {
+  /* Hide the cursor when printing */
+  .CodeMirror div.CodeMirror-cursors {
+    visibility: hidden;
+  }
+}
+
+/* See issue #2901 */
+.cm-tab-wrap-hack:after { content: ''; }
+
+/* Help users use markselection to safely style text background */
+span.CodeMirror-selectedtext { background: none; }
+
+</style>
+
+<header class="top gut">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" aria-label="STARLAB home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#ffffff" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#d71920" stroke-width="2" transform="rotate(-25 20 20)"/><path d="M20 8l4 12-4 12-4-12z" fill="#fff"/></svg>
+      STARLAB Aerospace Studio
+    </button>
+    <span class="spacer"></span>
+    <span class="pill" id="pyPill"><i></i><span id="pyText">Loading Python (13 MB)…</span></span>
+    <label class="who">Engineer <input id="nameIn" placeholder="Your name" autocomplete="name" maxlength="40"></label>
+    <button class="btn" id="progBtn" title="Save or load your progress file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span>Save / load</span></button>
+    <button class="btn" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span>Portfolio</span></button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero gut">
+    <div class="wrap">
+      <div>
+        <h1>Seven real aerospace engineering projects.</h1>
+        <p>Write real Python, the way flight engineers do. Each mission walks you from requirements to a working model, then a 3D test bench runs <i>your</i> code. Pass the flight test, write your design review, earn the patch.</p>
+        <div class="process" aria-label="Engineering process"><span>Requirements</span><span>Model</span><span>Verify</span><span>Test</span><span>Review</span></div>
+        <div class="stats" style="margin-top:22px">
+          <div class="stat"><b id="sPatches">0/8</b><span>mission patches</span></div>
+          <div class="stat"><b id="sSteps">0/39</b><span>steps verified</span></div>
+          <div class="stat"><b id="sAch">0</b><span>achievements</span></div>
+        </div>
+      </div>
+      <div class="patchwall" id="patchwall"></div>
+    </div>
+  </section>
+  <section class="missions gut">
+    <div class="wrap">
+      <h2>Missions</h2>
+      <p class="sub">Start with Preflight if you've never written Python. After that, fly them in any order.</p>
+      <div class="grid" id="cards"></div>
+      <div class="ach">
+        <h2 style="font-size:22px;margin-bottom:12px">Achievements</h2>
+        <div class="achs" id="achs"></div>
+      </div>
+      <div class="teacher"><b>How your work is saved.</b> Progress and code save automatically in this browser (and to your Claude account when you're signed in). Use <b>Portfolio</b> at the top to download a report of your missions: requirements, verification results, your code and your design reviews, ready for a college or job application.</div>
+    </div>
+  </section>
+</main>
+
+<main id="mission" hidden>
+  <div class="mbar gut">
+    <div class="wrap">
+      <button class="btn back" id="backBtn" aria-label="Back to all missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>All missions</span></button>
+      <div style="min-width:0">
+        <div class="file mono" id="mFile"></div>
+        <h1 id="mTitle"></h1>
+      </div>
+      <span style="flex:1"></span>
+      <div class="tabs" id="mTabs" role="tablist"></div>
+    </div>
+  </div>
+  <div class="work">
+    <aside class="lesson" id="lesson"></aside>
+    <section id="pane"></section>
+  </div>
+</main>
+<main id="teacher" hidden></main>
+<footer class="pagefoot gut"><div class="wrap"><a href="#teacher" id="teacherLink" class="tklink">Teachers: open the answer key</a> · Physics models are simplified for learning but use the same equations and methods engineers start from. Python runs in your browser with Pyodide.</div></footer>
+<div class="nag" id="nag" hidden role="status"><span id="nagText"></span><button class="btn primary" id="nagSave">Save progress file</button><button class="btn" id="nagLater">Later</button></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="lib/codemirror.js"></script>
+<script src="lib/python.js"></script>
+<script src="lib/active-line.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="projects.js"></script>
+<script src="teacher-key.js"></script>
+<script src="sims.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
