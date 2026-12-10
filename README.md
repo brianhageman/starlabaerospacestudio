@@ -1,6 +1,6 @@
 # STARLAB Aerospace Studio
 
-Seven aerospace engineering missions for AP Physics / STARLAB students. Students write real Python in the browser, verify it, fly it on a 3D test bench, and earn mission patches and a downloadable portfolio.
+ Seven aerospace engineering missions for AP Physics / STARLAB students. Students write real Python in the browser, verify it, fly it on a 3D test bench, and earn mission patches and a downloadable portfolio.
 
 This folder is a complete static website: no server, no build step, no accounts. Python runs in the browser (Pyodide), and every library is bundled in `lib/` and `py/`, so the site never loads code from outside websites.
 
