@@ -661,6 +661,14 @@ function showTeacher(){
   $('#tkHome').onclick = () => go('home');
   $('#tkLock').onclick = () => { keyHTML = null; showTeacher(); };
 }
+/* mission briefing video chapters */
+{
+  const v = $('#bVideo'), btns = [...document.querySelectorAll('#chapters button')];
+  const mark = () => { const t = v.currentTime; let k = 0; btns.forEach((b, i) => { if (t >= +b.dataset.t - 0.25) k = i; }); btns.forEach((b, i) => b.classList.toggle('on', i === k && (t > 0 || !v.paused))); };
+  btns.forEach(b => b.onclick = () => { v.currentTime = +b.dataset.t; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); mark(); });
+  v.addEventListener('timeupdate', mark); v.addEventListener('seeked', mark);
+  window.addEventListener('hashchange', () => { if (!v.paused && location.hash.slice(1) !== 'home' && location.hash.length > 1) v.pause(); });
+}
 $('#teacherLink').onclick = e => { e.preventDefault(); go('teacher'); };
 
 route();

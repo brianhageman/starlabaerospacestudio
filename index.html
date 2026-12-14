@@ -9,7 +9,7 @@
 </head>
 <body>
 <title>STARLAB Aerospace Studio</title>
-<meta name="claude:search" content="An interactive aerospace engineering course, with a password-protected teacher answer key, where students write real Python to model rockets, orbits, reentry capsules, engine nozzles, drones and autopilots. Each mission has guided steps with automatic checks, a 3D test bench that runs the student's own code, mission-patch badges, and an exportable engineering portfolio. Resembles a flight-test program binder crossed with a coding notebook.">
+<meta name="claude:search" content="An interactive aerospace engineering course, with a password-protected teacher answer key, where students write real Python to model rockets, orbits, reentry capsules, engine nozzles, drones and autopilots. A five-minute briefing video with chapter buttons opens the mission list. Each mission has guided steps with automatic checks, a 3D test bench that runs the student's own code, mission-patch badges, and an exportable engineering portfolio. Resembles a flight-test program binder crossed with a coding notebook.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -89,6 +89,19 @@ a{color:var(--cobalt)}
 .card .state{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;color:var(--muted)}
 .card.done .bar i{background:var(--ok)}
 .ach{margin-top:36px}
+.brief{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-bottom:40px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.bvid{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.bvid video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+.binfo h2{font-size:28px;margin-bottom:6px}
+.binfo .sub{margin-bottom:12px}
+.chapters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.chapters button{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--muted);font:13px/1.3 Inter,sans-serif}
+.chapters button:hover{border-color:var(--cobalt)}
+.chapters button.on{border-color:var(--cobalt);box-shadow:inset 3px 0 0 var(--cobalt);color:var(--ink)}
+.chapters b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.chapters .ct{font:600 12px "JetBrains Mono",monospace;color:var(--cobalt);padding-top:2px;min-width:2.6em}
+@media (max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.chapters{grid-template-columns:minmax(0,1fr)}}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;border:1px dashed var(--line);color:var(--muted);font-size:14px}
 .a b{display:block;color:var(--ink);font-size:14.5px}
@@ -663,6 +676,14 @@ span.CodeMirror-selectedtext { background: none; }
   </section>
   <section class="missions gut">
     <div class="wrap">
+      <div class="brief" id="briefing">
+        <div class="bvid"><video id="bVideo" controls preload="metadata" playsinline poster="media/starlab-briefing-poster.jpg"><source src="media/starlab-briefing.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+        <div class="binfo">
+          <h2>Mission briefing</h2>
+          <p class="sub">A 5-minute tour of all seven missions and the physics behind them. Watch it before Preflight, or jump to a mission.</p>
+          <ol class="chapters" id="chapters"><li><button type="button" data-t="0"><span class="ct">0:00</span><span><b>Preflight</b>Python for engineers</span></button></li><li><button type="button" data-t="38"><span class="ct">0:38</span><span><b>1 · Staging</b>Split a rocket</span></button></li><li><button type="button" data-t="81"><span class="ct">1:21</span><span><b>2 · Ascent</b>Fly to orbit</span></button></li><li><button type="button" data-t="122"><span class="ct">2:02</span><span><b>3 · Orbits</b>Raise a satellite</span></button></li><li><button type="button" data-t="167"><span class="ct">2:47</span><span><b>4 · Reentry</b>Bring it home</span></button></li><li><button type="button" data-t="196"><span class="ct">3:16</span><span><b>5 · Nozzle</b>Shape the bell</span></button></li><li><button type="button" data-t="223"><span class="ct">3:43</span><span><b>6 · Drone</b>Close the design</span></button></li><li><button type="button" data-t="257"><span class="ct">4:17</span><span><b>7 · Autopilot</b>Tune the PID</span></button></li></ol>
+        </div>
+      </div>
       <h2>Missions</h2>
       <p class="sub">Start with Preflight if you've never written Python. After that, fly them in any order.</p>
       <div class="grid" id="cards"></div>

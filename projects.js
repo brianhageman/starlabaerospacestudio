@@ -28,7 +28,7 @@ window.PROJECTS = [
 /* ───────────────────────── 0 PREFLIGHT ───────────────────────── */
 {
   id: 'preflight', patch: 'PREFLIGHT', num: 0, file: 'preflight.py', title: 'Preflight: Python for engineers',
-  short: 'Learn just enough Python to fly', time: '45 minutes', level: 'Start here',
+  short: 'Learn just enough Python to fly', time: '45 minutes', level: 'No experience needed',
   color: '#5b6cff', icon: 'check',
   brief: `Every project in this studio is written in Python, the language NASA, SpaceX and most engineering teams use for analysis. You don't need any experience. In four short steps you'll learn variables, functions, the math module and loops, which is everything the missions need.`,
   ap: 'Units and significant figures; weight W = mg.',
